@@ -1,0 +1,85 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum ProjectStatus{
+  REGISTRED
+  INDEXING
+  INDEXED
+  INDEXING_FAILING
+}
+enum FeatureStatus{
+  QUEUED
+  ANALYZING
+  PLANNING
+  IMPLEMENTING
+  VERIFYING
+  COMPLETED
+  FAILED
+  BLOCKED
+}
+enum TaskStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+}
+model Project {
+  id  String  @id @default(uuid())
+  name  String 
+  description String
+  repositoryUrl String
+  repositoryPath  String
+  status ProjectStatus @default(REGISTRED)
+
+
+  feature Feature[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+model Feature {
+  id          String        @id @default(uuid())
+  title       String
+  description String
+  status      FeatureStatus @default(QUEUED)
+
+  projectId   String
+  project     Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  tasks       AgentTask[]
+
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([projectId])
+  @@index([status])
+}
+model AgentTask {
+  id          String     @id @default(uuid())
+  bullJobId   String?    @unique
+  status      TaskStatus @default(QUEUED)
+
+  featureId   String
+  feature     Feature    @relation(fields: [featureId], references: [id], onDelete: Cascade)
+
+  startedAt   DateTime?
+  completedAt DateTime?
+  error       String?
+  result      Json?
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([featureId])
+  @@index([status])
+}

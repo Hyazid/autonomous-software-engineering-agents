@@ -1,0 +1,53 @@
+
+AUTONOMOUS SOFTWARE ENGINEERING AGENT
+=====================================
+
+Runtime:
+- Node.js >= 20
+- npm >= 10
+
+Framework:
+- @nestjs/core
+- @nestjs/common
+- @nestjs/platform-express
+- @nestjs/config
+- @nestjs/bullmq
+
+Database:
+- PostgreSQL 16
+- Prisma 6.19.3
+- @prisma/client 6.19.3
+
+Queue & Jobs:
+- BullMQ
+- ioredis
+- Redis
+
+Development:
+- @nestjs/cli
+- TypeScript 6.0.3
+- ts-node
+- ts-jest
+- ts-loader
+- Jest
+
+Validation:
+- class-validator
+- class-transformer
+
+Infrastructure:
+- Docker
+- PostgreSQL container
+- Redis container
+
+Installation:
+npm install
+
+Database migration:
+npx prisma migrate dev
+
+Generate Prisma client:
+npx prisma generate
+
+Start development server:
+npm run start:dev
