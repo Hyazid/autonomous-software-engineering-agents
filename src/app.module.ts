@@ -8,6 +8,12 @@ import { JobsModule } from './jobs/jobs.module';
 import { BullModule } from '@nestjs/bullmq';
 import { PrismaModule } from './prisma/prisma.module';
 import { TasksModule } from './tasks/tasks.module';
+import { TaskLogsModule } from './task-logs/task-logs.module';
+import { VerificationModule } from './verification/verification.module';
+import { RepositoryInspectionModule } from './repository-inspection/repository-inspection.module';
+import { FeatureAnalysisModule } from './feature-analysis/feature-analysis.module';
+import { PlanningModule } from './planning/planning.module';
+
 @Module({
   imports: [
     BullModule.forRoot({
@@ -16,7 +22,7 @@ import { TasksModule } from './tasks/tasks.module';
         port: Number(process.env.REDIS_PORT ?? 6379),
       },
     }),
-    ProjectsModule, FeaturesModule, OrchestrationModule, JobsModule, PrismaModule, TasksModule],
+    ProjectsModule,FeatureAnalysisModule, FeaturesModule, OrchestrationModule, JobsModule, PrismaModule, TasksModule, TaskLogsModule, VerificationModule, RepositoryInspectionModule, PlanningModule],
   controllers: [AppController],
   providers: [AppService],
 })
